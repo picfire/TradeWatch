@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 const apiProxy = {
   '/hubs': {
@@ -17,4 +17,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: { proxy: apiProxy, strictPort: true },
   preview: { proxy: apiProxy, strictPort: true },
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/test-setup.ts',
+  },
 })
