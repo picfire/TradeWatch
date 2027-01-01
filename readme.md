@@ -44,17 +44,28 @@
 
 ## Quick start
 
-You need macOS or Linux with:
+You need macOS, Linux or Windows with:
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python 3.13 for you
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Node.js 22.12+](https://nodejs.org/)
+
+On macOS or Linux:
 
 ```sh
 git clone https://github.com/picfire/TradeWatch.git
 cd TradeWatch
 (cd web_app && npm ci)   # first time only
 bash dev.sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+git clone https://github.com/picfire/TradeWatch.git
+cd TradeWatch
+npm ci --prefix web_app   # first time only
+powershell -ExecutionPolicy Bypass -File dev.ps1
 ```
 
 When you see **TradeWatch is ready**, open <http://localhost:5173> and search for a ticker.
@@ -89,7 +100,7 @@ printf 'Paste your API key: '; read -rs key; echo; printf '{"Ai:ApiKey":"%s"}' "
 These are stored in [.NET User Secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets) on your
 computer, outside the repository, so they can't be committed by accident.
 
-**3. Restart `dev.sh`.**
+**3. Restart `dev.sh`, or `dev.ps1` on Windows.**
 
 #### Add a backup AI
 
@@ -123,7 +134,7 @@ simulation or the day trader.
 
 ### Other settings
 
-All optional. Set them in your shell before running `dev.sh`.
+All optional. Set them in your shell before running `dev.sh`, or `dev.ps1` on Windows.
 
 | Variable | What it does |
 |---|---|
@@ -172,6 +183,7 @@ low. The reasons behind this design, and the full target architecture, are in
 | `data_service/` | Python service: Yahoo adapter, bar store and its tests |
 | `analysis/` | Indicators, news and rule-based votes, used by the data service |
 | `dev.sh` | Starts all three services |
+| `dev.ps1` | Starts all three services on Windows |
 
 ## API
 
@@ -219,8 +231,8 @@ Contributions are welcome, from bug reports to new features.
 
 | Problem | Fix |
 |---|---|
-| `Port 8000 is already in use` | TradeWatch is already running. Press `Ctrl+C` in its terminal, then run `dev.sh` again |
-| `Frontend dependencies are missing` | Run `(cd web_app && npm ci)` |
+| `Port 8000 is already in use` | TradeWatch is already running. Press `Ctrl+C` in its terminal, then start it again |
+| `Frontend dependencies are missing` | Run `npm ci --prefix web_app` |
 | "Yahoo has no data" or "not listed on a supported US exchange" | Check the symbol. Over-the-counter, crypto and non-US listings aren't supported |
 | "Yahoo is unavailable right now" | Yahoo may be limiting requests. TradeWatch keeps the last price and retries |
 | "AI isn't set up yet" | Follow [Turn on the AI features](#turn-on-the-ai-features) and restart |
