@@ -21,13 +21,15 @@ Follow the [quick start](readme.md#quick-start), then create a branch:
 git switch -c fix/short-description
 ```
 
-`dev.sh` runs three services:
+`dev.sh`, or `dev.ps1` on Windows, runs three services:
 
 | Service | Folder | Port | After you change it |
 |---|---|---|---|
 | Web app | `web_app/` | 5173 | Reloads by itself |
 | C# service | `service_tier/` | 5080 | Restart `dev.sh` |
 | Python data service | `data_service/`, `analysis/` | 8000 | Restart `dev.sh` |
+
+If you change how one script starts the services, change the other too.
 
 ## Run the checks
 

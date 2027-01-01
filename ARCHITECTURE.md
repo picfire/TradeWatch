@@ -103,8 +103,9 @@ completed session. `ingest.py` can also import bars from Twelve Data by hand. Bo
 
 ## Development environment
 
-Everything runs on one computer. `dev.sh` starts all three services, and [CONTRIBUTING.md](CONTRIBUTING.md) has
-the setup. AI models run at the provider each person sets up, so no GPU is needed.
+Everything runs on one computer. `dev.sh`, or `dev.ps1` on Windows, starts all three services, and
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup. AI models run at the provider each person sets up, so no GPU is
+needed.
 
 - **Build images for amd64.** Azure Container Apps runs `linux/amd64`, but Docker on Apple Silicon defaults to
   `arm64`. An arm64 image pushes fine and then fails to start in Azure with an unhelpful exec format error.
